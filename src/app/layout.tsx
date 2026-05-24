@@ -30,15 +30,7 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-slate-100 text-slate-900">
-        <nav className="bg-slate-900 text-white p-4 shadow-md print:hidden">
-          <div className="max-w-7xl mx-auto flex flex-wrap gap-4 items-center justify-center md:justify-start">
-            <span className="font-bold text-xl mr-4">HürCELL</span>
-            <Link href="/" className="px-4 py-2 hover:bg-slate-800 rounded-lg transition">Yönetici Paneli</Link>
-            <Link href="/teknisyen" className="px-4 py-2 hover:bg-slate-800 rounded-lg transition">Teknisyen Ekranı</Link>
-            <Link href="/sorgula" className="px-4 py-2 hover:bg-slate-800 rounded-lg transition">Müşteri Sorgulama</Link>
-            <Link href="/teknisyenler" className="px-4 py-2 hover:bg-slate-800 rounded-lg transition">Dış Servisler</Link>
-          </div>
-        </nav>
+
         <div className="flex-1">
           {children}
         </div>
