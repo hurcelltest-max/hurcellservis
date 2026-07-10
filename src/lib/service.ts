@@ -201,7 +201,11 @@ export function normalizeService(s: Partial<Service>): Service {
 }
 
 export function customerTotal(s: Pick<Service, 'salePrice' | 'laborPrice' | 'partPrice' | 'discount'>) {
-  return Math.max(0, (s.salePrice || 0) + (s.laborPrice || 0) + (s.partPrice || 0) - (s.discount || 0))
+  const salePrice = typeof s.salePrice === 'number' ? s.salePrice : undefined;
+  if (salePrice !== undefined) {
+    return Math.max(0, salePrice)
+  }
+  return Math.max(0, (s.laborPrice || 0) + (s.partPrice || 0) - (s.discount || 0))
 }
 
 export function internalCost(s: Pick<Service, 'partCost' | 'laborCost'>) {

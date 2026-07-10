@@ -11,7 +11,11 @@ import {
 } from '../lib/service'
 
 function customerTotalFromForm(s: Partial<Service>) {
-  return Math.max(0, (s.salePrice || 0) + (s.laborPrice || 0) + (s.partPrice || 0) - (s.discount || 0))
+  const salePrice = typeof s.salePrice === 'number' ? s.salePrice : undefined;
+  if (salePrice !== undefined) {
+    return Math.max(0, salePrice)
+  }
+  return Math.max(0, (s.laborPrice || 0) + (s.partPrice || 0) - (s.discount || 0))
 }
 
 function ensureWarrantyDates(s: Service, newStatus: Status): Partial<Service> {
@@ -318,7 +322,7 @@ Cihaz Linki: https://hurcell.tr/teknisyen?servis=${s.id}`
           ))}
         </section>
 
-        <section className="grid lg:grid-cols-3 gap-6 print:hidden">
+        <section className={`grid lg:grid-cols-3 gap-6 print:hidden ${selected && !editingId ? 'hidden' : ''}`}>
           <div className="bg-white rounded-2xl p-5 shadow-sm">
             <h2 className="text-xl font-bold mb-4">{editingId ? `Servis Kaydını Düzenle: ${editingId}` : 'Yeni Servis Kaydı'}</h2>
 
@@ -411,9 +415,6 @@ Cihaz Linki: https://hurcell.tr/teknisyen?servis=${s.id}`
               <div className="rounded-xl border p-3 space-y-2 bg-blue-50">
                 <p className="font-bold text-sm">Müşteriye Yansıtılacak Ücret</p>
                 <NumberInput label="Servis satış tutarı" value={form.salePrice} onChange={v => setForm({ ...form, salePrice: v })} />
-                <NumberInput label="İşçilik ücreti" value={form.laborPrice} onChange={v => setForm({ ...form, laborPrice: v })} />
-                <NumberInput label="Parça ücreti" value={form.partPrice} onChange={v => setForm({ ...form, partPrice: v })} />
-                <NumberInput label="İndirim" value={form.discount} onChange={v => setForm({ ...form, discount: v })} />
                 <p className="font-bold">Müşteri Toplamı: {customerTotalFromForm(form)} TL</p>
               </div>
 
@@ -463,7 +464,7 @@ Cihaz Linki: https://hurcell.tr/teknisyen?servis=${s.id}`
             </div>
           </div>
 
-          <div className="bg-white rounded-2xl p-5 shadow-sm lg:col-span-2">
+          <div className={`bg-white rounded-2xl p-5 shadow-sm lg:col-span-2 ${selected || editingId ? 'hidden' : ''}`}>
             <h2 className="text-xl font-bold mb-4">Servis Listesi</h2>
             <input placeholder="Servis no, müşteri, telefon, IMEI, marka, model veya arıza ara..." value={search} onChange={e => setSearch(e.target.value)} className="input mb-4" />
 
@@ -506,6 +507,11 @@ Cihaz Linki: https://hurcell.tr/teknisyen?servis=${s.id}`
 
         {selected && (
           <section id="service-detail" className="bg-white rounded-2xl p-6 shadow-sm print:shadow-none">
+            <div className="mb-4 print:hidden">
+              <button onClick={() => { setSelected(null); setEditingId(null); setForm(emptyForm); }} className="bg-slate-100 text-slate-800 px-4 py-2 rounded-xl text-sm font-semibold hover:bg-slate-200">
+                ← Listeye Dön
+              </button>
+            </div>
             <div className="flex justify-between gap-4 flex-wrap">
               <div>
                 <h2 className="text-2xl font-bold">Servis Formu</h2>
